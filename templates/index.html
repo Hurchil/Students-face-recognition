@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FacePresence - Gestion</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="header">
+        <div class="container">
+            <h1 style="color:white; margin:0;">Reconnaissance Faciale</h1>
+            <p style="opacity:0.9; margin-top:0.4rem;">Reconnaissance faciale pour les étudiants de Polytechnique</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <div class="form-section">
+                <h2>Ajouter un étudiant</h2>
+                
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label" for="name">Nom complet</label>
+                        <input type="text" class="form-control" id="name" name="name" required placeholder="Ex: Martin Dupont">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label" for="file">Photo (visage clair et bien éclairé)</label>
+                        <input type="file" class="form-control" id="file" name="file" accept="image/*" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Enregistrer l'étudiant</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="form-section">
+                <h2>Étudiants enregistrés ({{ registered|length }})</h2>
+                
+                {% if registered %}
+                <div class="list-group">
+                    {% for person in registered %}
+                    <div class="list-group-item">
+                        <span style="font-weight:500;">{{ person }}</span>
+                        <a href="{{ url_for('delete', name=person) }}" 
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Vraiment supprimer {{ person }} ?')">Supprimer</a>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p style="color:var(--text-light); text-align:center; padding:2rem 0;">
+                    Aucun étudiant enregistré pour le moment
+                </p>
+                {% endif %}
+                
+                <div style="margin-top:2rem; text-align:center;">
+                    <a href="{{ url_for('video') }}" class="btn btn-primary" style="padding:1rem 2rem; font-size:1.1rem;">
+                        → Lancer la reconnaissance en direct
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

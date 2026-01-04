@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FacePresence - Reconnaissance en direct</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .video-wrapper {
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="container">
+            <a href="{{ url_for('index') }}" class="back-link">← Retour</a>
+            <h1 style="color:white; margin:0.8rem 0 0.3rem 0;">Reconnaissance en direct</h1>
+            <p style="opacity:0.9; margin:0;">Visages détectés en temps réel</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <div class="video-container video-wrapper">
+                <img src="{{ url_for('video_feed') }}" alt="Flux vidéo">
+                <div class="scan-overlay"></div>
+            </div>
+            
+            <div style="padding:1.5rem; text-align:center;">
+                <p style="color:var(--text-light); margin-bottom:1rem;">
+                    Les visages reconnus apparaissent avec leur nom
+                </p>
+                <a href="{{ url_for('index') }}" class="btn btn-primary">Retour à la gestion</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
